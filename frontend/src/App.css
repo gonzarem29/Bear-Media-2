@@ -7,9 +7,65 @@
   
   /* Colores de Marca */
   --accent-primary: #3b82f6;
+
+  /* --- TOOLTIP DE INFORMACIÓN --- */
+.info-tooltip-container {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+  }
+  
+  /* Burbuja oculta por defecto; mostrada por React cuando se renderiza */
+.info-tooltip {
+  position: fixed;
+  background: rgba(17, 24, 39, 0.98);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  max-width: 220px;
+  word-wrap: break-word;
+  white-space: normal;
+  box-shadow: 0 12px 32px rgba(2,6,23,0.8);
+  z-index: 1001;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+  text-transform: none;
+}
+  
+/* Clase que activa la animación */
+.info-tooltip-container:hover .info-tooltip,
+.info-tooltip-container:focus .info-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+}
+  
+  /* Flecha pequeña */
+.info-tooltip::after {
+  content: "";
+  position: absolute;
+  border-width: 6px;
+  border-style: solid;
+  border-color: rgba(17,24,39,0.98) transparent transparent transparent;
+}
+  
+/* Ajustes del icono */
+.info-icon { 
+  font-size: 0.95rem; 
+  margin-left: 8px; 
+  opacity: 0.8;
+  cursor: help;
+  transition: opacity 0.2s;
+}
+
+  .info-icon:hover {
+  opacity: 1;
+}
   
   /* Redes Sociales */
-  --tiktok-color: #25F4EE;
+  --tiktok-color: linear-gradient(50deg, #25F4EE 0%, #00D9FF 25%, #6A5ACD 50%, #FF1493 75%, #FF006E 100%);/* #25F4EE;*/
   --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
   --twitter-color: #1DA1F2;
   
