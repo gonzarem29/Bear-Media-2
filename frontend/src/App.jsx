@@ -11,6 +11,7 @@ const Icons = {
   Trending: () => <span className="icon">🔥</span>,
   Views: () => <span className="icon">👁️</span>,
   Likes: () => <span className="icon">❤️</span>,
+  Info: () => <span className="info-icon">ℹ️</span>,
   All: () => <span className="icon">🌍</span>,
   Close: () => <span className="icon">✕</span>
 };
@@ -24,6 +25,31 @@ const topicColors = {
   'General': '#8b5cf6'          // Violeta
 };
 
+// Maneja el icono 'i' y el texto emergente al hacer hover.
+const InfoTooltip = ({ content }) => {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <div
+      className="info-tooltip-container"
+      onMouseEnter={() => setVisible(true)}
+      onMouseLeave={() => setVisible(false)}
+      onFocus={() => setVisible(true)}
+      onBlur={() => setVisible(false)}
+      tabIndex={0} /* permite foco con tab */
+      aria-describedby="info-tooltip"
+      role="button"
+      style={{ display: 'inline-flex', alignItems: 'center' }}
+    >
+      <span className="info-icon" aria-hidden>ℹ️</span>
+      {visible && (
+        <div id="info-tooltip" className="info-tooltip" role="tooltip">
+          {content}
+        </div>
+      )}
+    </div>
+  );
+  
 function App() {
   // --- ESTADOS DE LA APLICACIÓN ---
   const [data, setData] = useState(null);
@@ -125,6 +151,15 @@ function App() {
     </div>
   );
 
+    // --- DEFINICIONES DE TOOLTIP ---
+  const tooltipContent = {
+    views: activeFilter === 'General' 
+      ? 'Suma de todas las visualizaciones obtenidas de TikTok, Instagram y Twitter en los últimos 30 días.'
+      : `Suma total de vistas para el filtro de ${activeFilter}. Solo incluye las categorías visibles.`,
+    trend: 'El hashtag o tema con el mayor crecimiento y volumen de interacciones en el período analizado.',
+    engagement: 'Tasa promedio de interacción (Likes + Comentarios) dividido por las Vistas, expresado en porcentaje.'
+  };
+  
   // --- RENDERIZADO PRINCIPAL ---
   return (
     <div className="dashboard-container">
@@ -172,17 +207,17 @@ function App() {
         {/* TARJETAS KPI */}
         <section className="kpi-grid">
           <div className="kpi-card glass">
-            <div className="kpi-header"><Icons.Views /><span>ALCANCE TOTAL</span></div>
+            <div className="kpi-header"><Icons.Views /><span>ALCANCE TOTAL</span><InfoTooltip content={tooltipContent.views} /> {/* nuevo tooltip*/}</div>
             <h3>{view.kpi.views.toLocaleString()}</h3>
           </div>
           
           <div className="kpi-card glass highlight">
-            <div className="kpi-header"><Icons.Trending /><span>TENDENCIA VIRAL</span></div>
+            <div className="kpi-header"><Icons.Trending /><span>TENDENCIA VIRAL</span><InfoTooltip content={tooltipContent.trend} /> {/* nuevo tooltip*/}</div>
             <h3 className="kpi-value-text">{view.kpi.trend}</h3>
           </div>
 
            <div className="kpi-card glass">
-            <div className="kpi-header"><Icons.Likes /><span>ENGAGEMENT</span></div>
+            <div className="kpi-header"><Icons.Likes /><span>ENGAGEMENT</span><InfoTooltip content={tooltipContent.engagement} /> {/* nuevo tooltip*/}</div>
             <h3>{view.kpi.engagement}%</h3>
           </div>
         </section>
